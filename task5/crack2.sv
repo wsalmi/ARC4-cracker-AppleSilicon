@@ -57,80 +57,80 @@ module crack2(input logic clk, input logic rst_n,
 			case(state)
 					Init:
 						begin
-							state = Waiting_for_en;
-							key_valid = 0;
-							rdy = 1;
+							state <= Waiting_for_en;
+							key_valid <= 0;
+							rdy <= 1;
 						end
 			
 					Waiting_for_en:
 						begin
-							index = 0;
-							word = 0;
-							key = 1;
-							message_length = 0;
+							index <= 0;
+							word <= 0;
+							key <= 1;
+							message_length <= 0;
 							
 							if (en == 1)
 								begin
-									state = Wait_for_arc4_rdy;
-									rdy = 0;
+									state <= Wait_for_arc4_rdy;
+									rdy <= 0;
 								end
 							else 
 								begin
-									state = Waiting_for_en;
-									rdy = 1;
+									state <= Waiting_for_en;
+									rdy <= 1;
 								end
 						end
 						
 					Wait_for_arc4_rdy:
 						begin
-							key_valid = 0;
+							key_valid <= 0;
 							if (rdy_arc4 == 1)	
 								begin
-									state = Deassert_en;
+									state <= Deassert_en;
 								end
 							else
 								begin
-									state = Wait_for_arc4_rdy;
+									state <= Wait_for_arc4_rdy;
 								end
 						end
 						
 					Deassert_en:
 						begin
-							state = Run_Arc4;
+							state <= Run_Arc4;
 						end
 						
 					Run_Arc4:
 						begin
 							if (rdy_arc4 == 1)	
 								begin
-									state = Request_message_legnth;
+									state <= Request_message_legnth;
 								end
 							else
 								begin
-									state = Run_Arc4;
+									state <= Run_Arc4;
 								end
 						end
 						
 					Request_message_legnth:
 						begin
-							state = Get_message_length;
+							state <= Get_message_length;
 						end
 						
 					Get_message_length:
 						begin
-							state = Request_word;
-							message_length = ct_rddata;
+							state <= Request_word;
+							message_length <= ct_rddata;
 						end
 						
 					Request_word:
 						begin
-							state = Get_word;
+							state <= Get_word;
 						end
 						
 					Get_word:
 						begin
-							state = Check_Word;
-							word = pt_rddata_mem;
+							state <= Check_Word;
+							word <= pt_rddata_mem;
 						end
 						
 					Check_Word: //8
@@ -139,25 +139,25 @@ module crack2(input logic clk, input logic rst_n,
 								begin
 									if (index == (message_length - 1))
 										begin
-											state = Done_Valid_key_1;
+											state <= Done_Valid_key_1;
 										end
 									else
 										begin
-											state = Request_word;
-											index = index + 1;
+											state <= Request_word;
+											index <= index + 1;
 										end
 								end
 							else
 								begin
 									if (rst_n == 0)
 										begin
-											state = Init;
+											state <= Init;
 										end
 									else
 										begin
 										
-											state = Update_key;
-											index = 0;
+											state <= Update_key;
+											index <= 0;
 										end
 								end	
 						end
@@ -171,56 +171,56 @@ module crack2(input logic clk, input logic rst_n,
 						begin
 							if (key < 'b111111111111111111111110)
 								begin
-									state = Wait_for_arc4_rdy;
-									key = key + 2;
+									state <= Wait_for_arc4_rdy;
+									key <= key + 2;
 								end
 							else
 								begin
-									state = Done_Non_Valid_key_1;
+									state <= Done_Non_Valid_key_1;
 								end
 						end
 						
 					Done_Valid_key_1:
 						begin
-							state = Done_Valid_key_2;
-							key_valid = 1;
-							rdy = 1;
+							state <= Done_Valid_key_2;
+							key_valid <= 1;
+							rdy <= 1;
 						end
 						
 					Done_Valid_key_2:
 						begin
 							if (en == 1)
 								begin
-									state = Wait_for_arc4_rdy;
-									rdy = 0;
-									key = 1;
+									state <= Wait_for_arc4_rdy;
+									rdy <= 0;
+									key <= 1;
 								end
 							else 
 								begin
-									state = Waiting_for_en;
-									rdy = 1;
+									state <= Waiting_for_en;
+									rdy <= 1;
 								end
 						end
 						
 					Done_Non_Valid_key_1:
 						begin
-							state = Done_Non_Valid_key_2;
-							key_valid = 0;
-							rdy = 1;
+							state <= Done_Non_Valid_key_2;
+							key_valid <= 0;
+							rdy <= 1;
 						end
 						
 					Done_Non_Valid_key_2:
 						begin
 							if (en == 1)
 								begin
-									state = Wait_for_arc4_rdy;
-									key = 1;
-									rdy = 0;
+									state <= Wait_for_arc4_rdy;
+									key <= 1;
+									rdy <= 0;
 								end
 							else 
 								begin
-									state = Waiting_for_en;
-									rdy = 1;
+									state <= Waiting_for_en;
+									rdy <= 1;
 								end
 						end
 						

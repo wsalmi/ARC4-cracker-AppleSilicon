@@ -27,65 +27,65 @@ module ksa(input logic clk, input logic rst_n,
     always_ff @(posedge clk, negedge rst_n)
 		begin
 			if (rst_n == 0)
-				state = Waiting_For_en;
-		
+				state <= Waiting_For_en;
+			else
 			case(state)
 				
 				Waiting_For_en:
 					begin
-						i = 0;
-						j = 0;
-						s_i = 0;
-						s_j = 0;
+						i <= 0;
+						j <= 0;
+						s_i <= 0;
+						s_j <= 0;
 						if (en == 1)
 							begin
-								state = request_s_i;
-								rdy = 0;
+								state <= request_s_i;
+								rdy <= 0;
 							end
 						else
 							begin
-								state = Waiting_For_en;
-								rdy = 1;
+								state <= Waiting_For_en;
+								rdy <= 1;
 							end
 					end
 				
 				request_s_i:
 					begin
-						state = get_s_i;
+						state <= get_s_i;
 					end
 				
 				get_s_i:
 					begin
-						state = update_j;
-						s_i = rddata;
+						state <= update_j;
+						s_i <= rddata;
 					end
 					
 				update_j:
 					begin
-						state = request_s_j;
+						state <= request_s_j;
 						if (i % 3 == 2)
 							begin
-								j = (j + s_i + key[7:0]) % 256;	
+								j <= (j + s_i + key[7:0]) % 256;	
 							end
 						else if (i % 3 == 1)
 							begin
-								j = (j + s_i + key[15:8]) % 256;
+								j <= (j + s_i + key[15:8]) % 256;
 							end
 						else
 							begin
-								j = (j + s_i + key[23:16]) % 256;
+								j <= (j + s_i + key[23:16]) % 256;
 							end
 					end
 					
 				request_s_j:
 					begin
-						state = get_s_j;						
+						state <= get_s_j;						
 					end
 					
 				get_s_j:
 					begin
-						state = write_s_i;
-						s_j = rddata;
+						state <= write_s_i;
+						s_j <= rddata;
 					end
 					
 				write_s_i:
@@ -103,8 +103,8 @@ module ksa(input logic clk, input logic rst_n,
 						
 						if (i < 255)
 							begin
-								i = i + 1;
-								state = request_s_i;
+								i <= i + 1;
+								state <= request_s_i;
 							end
 						else
 							begin
@@ -114,7 +114,7 @@ module ksa(input logic clk, input logic rst_n,
 				
 				Done:
 					begin
-						rdy = 1;
+						rdy <= 1;
 						state <= Waiting_For_en;
 					end
 			endcase

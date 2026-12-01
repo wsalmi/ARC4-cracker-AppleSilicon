@@ -73,20 +73,21 @@ module arc4(input logic clk, input logic rst_n,
 	always_ff @(posedge clk, negedge rst_n)
 		begin
 			if (rst_n == 0)
-				state = Waiting_For_Reset;
+				state <= Waiting_For_Reset;
+			else
 			case(state)
 			
 				Waiting_For_Reset:
 					begin
 						if (en == 1)
 							begin
-								state = Init_Wait_For_Rdy;
-								rdy = 0;
+								state <= Init_Wait_For_Rdy;
+								rdy <= 0;
 							end
 						else
 							begin
-								state = Waiting_For_Reset;
-								rdy = 1;
+								state <= Waiting_For_Reset;
+								rdy <= 1;
 							end
 					end
 				
@@ -94,62 +95,62 @@ module arc4(input logic clk, input logic rst_n,
 					begin
 						if (rdy_init == 0)
 							begin
-								state = Init_Wait_For_Rdy;
+								state <= Init_Wait_For_Rdy;
 							end	
 						else
 							begin
-								state = Deassert_en_init;
+								state <= Deassert_en_init;
 							end
 					end
 				
 				Deassert_en_init:
 					begin
-						state = Initializing;
+						state <= Initializing;
 					end
 				
 				Initializing: 
 					begin
 						if (rdy_init == 1)
 							begin
-								state = Done_Initializing;
+								state <= Done_Initializing;
 							end
 						else
 							begin
-								state = Initializing;
+								state <= Initializing;
 							end
 					end
 					
 				Done_Initializing:
 					begin
-						state = Ksa_Wait_For_Ready;
+						state <= Ksa_Wait_For_Ready;
 					end
 				
 				Ksa_Wait_For_Ready: 
 					begin
 						if (rdy_ksa == 0)
 							begin
-								state = Ksa_Wait_For_Ready;
+								state <= Ksa_Wait_For_Ready;
 							end	
 						else
 							begin
-								state = Deassert_en_ksa;
+								state <= Deassert_en_ksa;
 							end
 					end
 				
 				Deassert_en_ksa:
 					begin
-						state = Ksaing;
+						state <= Ksaing;
 					end
 				
 				Ksaing: 
 					begin
 						if (rdy_ksa == 1)
 							begin
-								state = Prga_Wait_For_Rdy;
+								state <= Prga_Wait_For_Rdy;
 							end
 						else
 							begin
-								state = Ksaing;
+								state <= Ksaing;
 							end
 					end
 					
@@ -157,35 +158,35 @@ module arc4(input logic clk, input logic rst_n,
 					begin
 						if (rdy_prga == 0)
 							begin
-								state = Prga_Wait_For_Rdy;
+								state <= Prga_Wait_For_Rdy;
 							end	
 						else
 							begin
-								state = Deassert_en_prga;
+								state <= Deassert_en_prga;
 							end
 					end
 					
 				Deassert_en_prga:
 					begin
-						state = Prgaing;
+						state <= Prgaing;
 					end
 					
 				Prgaing:
 					begin
 						if (rdy_prga == 1)
 							begin
-								state = Done;
+								state <= Done;
 							end
 						else
 							begin
-								state = Prgaing;
+								state <= Prgaing;
 							end
 					end
 					
 				Done:
 					begin
-						state = Waiting_For_Reset;
-						rdy = 1;
+						state <= Waiting_For_Reset;
+						rdy <= 1;
 					end
 			endcase
 

@@ -1,5 +1,46 @@
 # Lab 4: Memories from Room 40
 
+## Running on macOS Apple Silicon (Verilator)
+
+This fork includes a native ARM64 simulation flow using **Verilator** and behavioral memory models in [`sim/`](sim/) so all 5 tasks can be compiled and executed on macOS without Intel Quartus/ModelSim.
+
+### Prerequisites
+
+```sh
+brew install verilator
+```
+
+### Quick Start
+
+Run the full test suite (`task1`–`task5`):
+
+```sh
+make test
+```
+
+Run individual tasks:
+
+```sh
+make task1
+make task2
+make task3 CT_FILE=sim/tests/test1.memh KEY=1E4600
+make task4 CT_FILE=sim/tests/test2.memh
+make task5 CT_FILE=sim/tests/small2.memh
+```
+
+Generate a VCD waveform trace (e.g. `build/task5.vcd`):
+
+```sh
+make task5 CT_FILE=sim/tests/test2.memh TRACE=1
+```
+
+Convert custom space-separated hex ciphertext bytes into a length-prefixed `.memh` file:
+
+```sh
+python3 sim/hex2memh.py -o sim/tests/custom.memh "56 C1 D4 ..."
+make task5 CT_FILE=sim/tests/custom.memh
+```
+
 ## Contents
 
 * [Background](#background)

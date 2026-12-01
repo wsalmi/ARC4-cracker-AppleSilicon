@@ -37,114 +37,115 @@ module prga(input logic clk, input logic rst_n,
 	always_ff @(posedge clk, negedge rst_n)
 		begin
 			if (rst_n == 0)
-				state = Waiting_for_en;
+				state <= Waiting_for_en;
+			else
 			case(state)
 			
 				Waiting_for_en:
 					begin
-						i = 0;
-						j = 0;
-						k = 0;
-						message_length = 0;
-						s_i = 0;
-						s_j = 0;
-						encrypted_byte = 0;
-						pad_k = 0;
+						i <= 0;
+						j <= 0;
+						k <= 0;
+						message_length <= 0;
+						s_i <= 0;
+						s_j <= 0;
+						encrypted_byte <= 0;
+						pad_k <= 0;
 						
 						if (en == 1)
 							begin
-								rdy = 0;
-								state = Request_Message_Length;
+								rdy <= 0;
+								state <= Request_Message_Length;
 							end
 						else 
 							begin
-								rdy = 1;
-								state = Waiting_for_en;
+								rdy <= 1;
+								state <= Waiting_for_en;
 							end
 					end
 					
 					
 				Request_Message_Length:
 					begin
-						state = Get_Message_Length;
+						state <= Get_Message_Length;
 					end
 				
 				Get_Message_Length:
 					begin
-						state = Request_Encrpyted;
-						message_length = ct_rddata;
-						k = 1;
+						state <= Request_Encrpyted;
+						message_length <= ct_rddata;
+						k <= 1;
 					end
 					
 				Request_Encrpyted:
 					begin
-						state = Get_Encrypted;
+						state <= Get_Encrypted;
 					end
 					
 				Get_Encrypted:
 					begin
-						state = Update_i;
-						encrypted_byte = ct_rddata;
+						state <= Update_i;
+						encrypted_byte <= ct_rddata;
 					end
 					
 				Update_i:
 					begin
-						state = Request_s_i;
-						i = ((i + 1) % 256);
+						state <= Request_s_i;
+						i <= ((i + 1) % 256);
 					end
 					
 				Request_s_i:
 					begin
-						state = Get_s_i;
+						state <= Get_s_i;
 					end
 					
 				Get_s_i:
 					begin
-						state = Update_j;
-						s_i = s_rddata;
+						state <= Update_j;
+						s_i <= s_rddata;
 					end
 					
 				Update_j:
 					begin
-						state = Request_s_j;
-						j = ((j + s_i) % 256);
+						state <= Request_s_j;
+						j <= ((j + s_i) % 256);
 					end
 					
 				Request_s_j:
 					begin
-						state = Get_s_j;
+						state <= Get_s_j;
 					end
 					
 				Get_s_j:
 					begin
-						state = Write_s_i_to_j;
-						s_j = s_rddata;
+						state <= Write_s_i_to_j;
+						s_j <= s_rddata;
 					end
 					
 				Write_s_i_to_j:
 					begin
-						state = Write_s_j_to_i;
+						state <= Write_s_j_to_i;
 					end
 					
 				Write_s_j_to_i: //12
 					begin
-						state = Request_Pad_k;
+						state <= Request_Pad_k;
 					end
 					
 				Request_Pad_k: //13
 					begin
-						state = Get_Pad_k;
+						state <= Get_Pad_k;
 					end
 					
 				Get_Pad_k: //14
 					begin
-						state = Write_Plaintext;
-						pad_k = s_rddata;
+						state <= Write_Plaintext;
+						pad_k <= s_rddata;
 					end
 					
 				Write_Plaintext: //15
 					begin
-						state = Update_k;
+						state <= Update_k;
 					end
 				
 				Update_k: //16

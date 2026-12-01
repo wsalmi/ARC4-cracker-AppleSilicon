@@ -66,92 +66,92 @@ module doublecrack(input logic clk, input logic rst_n,
 		begin
 		
 			if (rst_n == 0)
-				state = Init;
-		
+				state <= Init;
+			else
 		case(state)
 			
 			Init:
 				begin
-					state = Waiting_for_en;
-					key = 0;
-					key_valid = 0;
-					rdy = 0;
-					message_length = 0;
-					message_index = 0;
+					state <= Waiting_for_en;
+					key <= 0;
+					key_valid <= 0;
+					rdy <= 0;
+					message_length <= 0;
+					message_index <= 0;
 			
 				end
 			Waiting_for_en:
 				begin
-					message_index = 0;
+					message_index <= 0;
 					
 					if (en == 1)
 						begin
-							state = Request_Message_Length;
-							rdy = 0;
-							rst_1 = 1;
+							state <= Request_Message_Length;
+							rdy <= 0;
+							rst_1 <= 1;
 						end
 					else 
 						begin
-							state = Waiting_for_en;
-							rdy = 1;
-							rst_1 = 0;
+							state <= Waiting_for_en;
+							rdy <= 1;
+							rst_1 <= 0;
 						end
 				end
 			Request_Message_Length:
 				begin
-					state = Get_Message_Length;
+					state <= Get_Message_Length;
 				end
 			Get_Message_Length:
 				begin
-					state = Write_Message_Length;
-					message_length = ct_rddata;
+					state <= Write_Message_Length;
+					message_length <= ct_rddata;
 				end
 			Write_Message_Length:
 				begin
-					state = Request_Message_Word;
-					message_index = 1;
+					state <= Request_Message_Word;
+					message_index <= 1;
 				end
 			Request_Message_Word:
 				begin
-					state = Write_Message_Word;
+					state <= Write_Message_Word;
 				end
 			Write_Message_Word:
 				begin
 					if (message_index < message_length)
 						begin
-							state = Request_Message_Word;
-							message_index = message_index + 1;
+							state <= Request_Message_Word;
+							message_index <= message_index + 1;
 						end
 					else
 						begin
-							state = Wait_for_rdy_1;
+							state <= Wait_for_rdy_1;
 						end
 				end
 			Wait_for_rdy_1:
 				begin
 					if (rdy_1 == 1)
 						begin
-							state = Wait_for_rdy_2;
+							state <= Wait_for_rdy_2;
 						end
 					else
 						begin
-							state = Wait_for_rdy_1;
+							state <= Wait_for_rdy_1;
 						end
 				end
 			Wait_for_rdy_2: // 8
 				begin
 					if (rdy_2 == 1)
 						begin
-							state = Deassert;
+							state <= Deassert;
 						end
 					else
 						begin
-							state = Wait_for_rdy_2;
+							state <= Wait_for_rdy_2;
 						end
 				end
 			Deassert: // 9
 				begin
-					state = Wait_for_done;
+					state <= Wait_for_done;
 				end
 			Wait_for_done: // 10
 				begin
@@ -159,13 +159,13 @@ module doublecrack(input logic clk, input logic rst_n,
 						begin
 							if (key_valid_1 == 1)
 								begin
-									state = Done;
-									key = key_1;
-									key_valid = 1;
+									state <= Done;
+									key <= key_1;
+									key_valid <= 1;
 								end
 							else
 								begin
-									state = Wait_for_done_2;
+									state <= Wait_for_done_2;
 								end
 						end
 					else
@@ -174,20 +174,18 @@ module doublecrack(input logic clk, input logic rst_n,
 								begin
 									if (key_valid_2 == 1)
 										begin
-											state = Done;
-											key = key_2;
-											key_valid = 1;
+											state <= Done;
+											key <= key_2;
+											key_valid <= 1;
 										end
 									else
 										begin
-											state = Done;
-											key = 0;
-											key_valid = 0;
+											state <= Wait_for_done;
 										end
 								end
 							else
 								begin
-									state = Wait_for_done;
+									state <= Wait_for_done;
 								end
 						end
 				end
@@ -197,27 +195,27 @@ module doublecrack(input logic clk, input logic rst_n,
 						begin
 							if (key_valid_2 == 1)
 								begin
-									state = Done;
-									key = key_2;
-									key_valid = 1;
+									state <= Done;
+									key <= key_2;
+									key_valid <= 1;
 								end
 							else
 								begin
-									state = Done;
-									key = 0;
-									key_valid = 0;
+									state <= Done;
+									key <= 0;
+									key_valid <= 0;
 								end
 						end
 					else
 						begin
-							state = Wait_for_done_2;
+							state <= Wait_for_done_2;
 						end
 				end
 			Done:
 				begin
-					rdy = 1;
-					state = Waiting_for_en;	
-					rst_1 = 0;
+					rdy <= 1;
+					state <= Waiting_for_en;	
+					rst_1 <= 0;
 				end
 		
 		endcase

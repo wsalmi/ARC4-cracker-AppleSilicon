@@ -20,8 +20,8 @@ module init(input logic clk, input logic rst_n,
 		begin
 			
 			if (rst_n == 0)
-				state = Ready_To_Start;
-		
+				state <= Ready_To_Start;
+			else
 			case(state)	
 			
 				Ready_To_Start:
@@ -51,7 +51,7 @@ module init(input logic clk, input logic rst_n,
 						if (S < 255)
 							begin
 								S <= S + 1;
-								state = Write_To_Mem;
+								state <= Write_To_Mem;
 							end
 						else 
 							begin

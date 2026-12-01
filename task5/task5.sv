@@ -32,7 +32,7 @@ module task5(input logic CLOCK_50, input logic [3:0] KEY, input logic [9:0] SW,
 			 
     ct_mem ct(.address(ct_addr), .clock(CLOCK_50), .q(ct_rddata));    
 	
-	doublecrack dc(.clk(CLOCK_50), .rst_n(), .en(en), .rdy(rdy),
+	doublecrack dc(.clk(CLOCK_50), .rst_n(1'b1), .en(en), .rdy(rdy),
             .key(key_output), .key_valid(key_valid), .ct_addr(ct_addr), 
 			.ct_rddata(ct_rddata));
 			
@@ -59,7 +59,7 @@ module task5(input logic CLOCK_50, input logic [3:0] KEY, input logic [9:0] SW,
 					
 				Waiting_for_rdy: //1
 					begin
-						key = 0;
+						key <= 0;
 						if (rdy == 1)
 							top_state <= Deassert_en;
 						else
